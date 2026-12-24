@@ -1,0 +1,14 @@
+#!/bin/busybox sh
+export PATH=/bin HOME=/root
+/bin/busybox --install -s /bin
+mount -t proc p /proc; mount -t sysfs s /sys; mount -t tracefs t /sys/kernel/tracing; mount -t devtmpfs d /dev 2>/dev/null
+dmesg -n 1; uname -r > /release
+cd /; for m in clean anon file stub libc procmem got forked; do victim $m > /log.$m 2>&1 & done
+victim clean > /log.dbg 2>&1 &
+sleep 4
+P=$(sed -n 's/.*pid=\([0-9]*\).*/\1/p' /log.dbg); A=$(sed -n 's/.*count=0x\([0-9a-f]*\).*/\1/p' /log.dbg); poke $P $A
+echo "p:watch/login /lib/libwatch.so:$(cat /off.login)" > /sys/kernel/tracing/uprobe_events && echo 1 > /sys/kernel/tracing/events/watch/login/enable
+bpfup /lib/libwatch.so $(cat /off.send) > /log.bpf 2>&1 &
+sleep 2; cat /log.* ; cat /sys/kernel/tracing/uprobe_events
+echo "DEBUGGED $P"; ps -o pid,args | grep -E "victim|bpfup|sleep" | grep -v grep
+sleep 100000 & echo GUEST-READY; while :; do sleep 1000; done

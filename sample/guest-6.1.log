@@ -1,0 +1,15 @@
+READY poke
+READY anon pid=85 status=0x7f9403cc613d check=0x7f9403cc6120 send=0x7f9403cc6163 count=0x7f9403cc619a
+READY bpfup pid=99 prog=peek_prog
+READY clean pid=84 status=0x7f840a84c13d check=0x7f840a84c120 send=0x7f840a84c163 count=0x7f840a84c19a
+READY clean pid=92 status=0x7f83bb4d613d check=0x7f83bb4d6120 send=0x7f83bb4d6163 count=0x7f83bb4d619a
+READY file pid=86 status=0x7f89ef2d213d check=0x7f89ef2d2120 send=0x7f89ef2d2163 count=0x7f89ef2d219a
+READY forked pid=91 status=0x7f1a5724a13d check=0x7f1a5724a120 send=0x7f1a5724a163 count=0x7f1a5724a19a
+READY forked pid=94 status=0x7f1a5724a13d check=0x7f1a5724a120 send=0x7f1a5724a163 count=0x7f1a5724a19a
+READY got pid=90 status=0x7fe58733813d check=0x7fe587338120 send=0x7fe587338163 count=0x7fe58733819a
+READY libc pid=88 status=0x7f08f20a213d check=0x7f08f20a2120 send=0x7f08f20a2163 count=0x7f08f20a219a
+READY procmem pid=89 status=0x7f3f4d1ac13d check=0x7f3f4d1ac120 send=0x7f3f4d1ac163 count=0x7f3f4d1ac19a
+READY stub pid=87 status=0x7fb2bc1f313d check=0x7fb2bc1f3120 send=0x7fb2bc1f3163 count=0x7fb2bc1f319a
+p:watch/login /lib/libwatch.so:0x0000000000001100
+DEBUGGED 92
+READY
