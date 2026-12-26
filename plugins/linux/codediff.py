@@ -1,6 +1,8 @@
 # This file is Copyright 2026 Mohit Babel and licensed under the Volatility Software License 1.0
 # which is available at https://www.volatilityfoundation.org/license/vsl-v1.0
 #
+# Donated under Volatility Foundation, Inc. Individual Contributor Licensing Agreement.
+#
 """Userland code integrity for Linux memory images.
 
 Three plugins that share one idea: the kernel keeps its own, clean copy of every mapped

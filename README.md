@@ -111,4 +111,4 @@ A finding is a fact about memory, not proof of malice: debuggers, live patching 
 ## About
 
 Built with Claude (Anthropic), which wrote the code, tests and most of this text. License: Volatility Software License 1.0
-(`LICENSE.txt`), the license of Volatility 3. The samples contain only the guest built from `sample/guest`.
+(`LICENSE.txt`), the license of Volatility 3. Donated under Volatility Foundation, Inc. Individual Contributor Licensing Agreement. The samples contain only the guest built from `sample/guest`.
